@@ -1,0 +1,160 @@
+
+body{
+    font-family: arial,sans-serif;
+    margin: 0;
+    padding: 0;
+    background: radial-gradient(circle at top, #0d0d0d 10%, #111 50%, #222 90%);
+
+
+  }
+
+header {
+  display: flex;
+  align-items: center;
+  padding: 10px 20px;
+  gap: 200px;       
+  background-image: url('assets/fondo2.jpg');
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-attachment: fixed; /* Para que no se mueva la pantalla */
+}
+
+.container-logo img {
+  height: 50px;
+}
+
+nav ul {
+  display: flex;
+  gap: 80px;
+  margin: 0;
+  padding: 0;
+}
+
+nav a {
+  color: rgb(239, 232, 232);
+  text-decoration: none; /* Quita el subrayado */
+  font-weight: bold;
+}
+
+nav a:hover {
+  color: rgb(231, 235, 23);
+}
+
+
+
+
+
+
+
+.main-container{
+     height: 520px;
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    background-image: url('assets/fondo2.jpg');
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+
+  
+}
+
+
+.main-container p{
+color: #ffffff;
+margin-top: 60px;
+font-family: cursive;
+margin-right: 600px; /* lo mueve a la derecha */
+
+}
+
+
+.main-container h1{
+ font-family: cursive;
+margin-top: 10px;
+color: #ffffff;
+margin-right: 600px; 
+
+
+}
+
+.main-container span{
+margin-top: 40px;
+ color: #ffffff;
+ font-family: Georgia, 'Times New Roman', Times, serif;
+ margin-right: 600px;
+ 
+
+}
+
+
+ h2{
+font-family: cursive;
+text-align: center;
+color: #ffffff;
+
+
+
+}
+
+.curiosidades{
+  display: flex;
+  flex-wrap: wrap; /* bajar las cards si ya no caben */
+  justify-content: center;  /* separacion izquierda y derecha */
+  gap: 20px;
+  
+}
+
+.card{
+background: linear-gradient(145deg, #444141, #272727);
+color: #feca1b;
+width: 250px;
+min-height: 105px; /* altura minima */
+padding: 15px;
+border-radius: 20px;
+font-weight: bold;     /* texto en negrita */
+display: flex;/* edita el texto */
+align-items: center; /* centra el texto verticalmente */
+
+
+}
+
+.card:hover{
+/* Aplica sombra cuando el cursor pasa sobre la tarjeta */
+  box-shadow: 0 0 25px #ffcb05, 0 0 40px #ff0000;
+
+  /* Hace zoom a la card) */
+  transform: scale(1.05);
+}
+
+
+.boton1{
+   margin-top: 10px;
+   display: flex;
+   align-items: center;
+   flex-direction: column;
+
+
+}
+.boton1 button{
+   height: 30px;
+    width: 100px;
+    border-radius: 15px;
+    margin-top: 20px;
+      background: linear-gradient(45deg, #ff1c1c, #ffcc00);
+  color: #000;
+    border: none;
+    cursor: pointer;
+  font-weight: bold; 
+    margin-bottom: 50px; 
+    
+
+}
+
+.boton1 button:hover{
+   background: #fff;
+  color: #ff0000;
+  box-shadow: 0 0 25px #feca1b, 0 0 40px #ff0000;
+  transform: scale(1.1);
+}
+

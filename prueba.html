@@ -1,0 +1,173 @@
+<!DOCTYPE html> <!-- Indica que es un documento HTML5 -->
+<html lang="en">
+<head>
+    <meta charset="UTF-8"> <!-- Soporte para caracteres especiales -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- Adaptable a pantallas -->
+    <title>Su Poder</title>
+    <link rel="stylesheet" href="tipos.css"> <!-- Conecta el archivo CSS -->
+</head>
+<body>
+<header class="shadow">
+        <div class="container-logo">
+            <img src="assets/logo.png" alt="Logo"> <!-- Logo de la página -->
+        </div>
+        <nav>
+            <ul> <!-- Menú de navegación -->
+                <li><a href="#curiosidades">Curiosidades</a></li>
+                <li><a href="buscador.html">Pokemon</a></li>
+                <li><a href="tipos.html">Tipos</a></li>
+            </ul>
+        </nav>
+</header>
+
+<!-- Botones de tipos de Pokémon -->
+<div class="container2">
+    <nav class="container-btn-types">
+        <button class="btn-types btn-types-all" id="all">Ver todos</button>
+        <button class="btn-types btn-types-normal" id="normal">Normal</button>
+        <button class="btn-types btn-types-fire" id="fire">Fuego</button>
+        <button class="btn-types btn-types-water" id="water">Agua</button>
+        <button class="btn-types btn-types-grass" id="grass">Planta</button>
+        <button class="btn-types btn-types-electric" id="electric">Eléctrico</button>
+        <button class="btn-types btn-types-ice" id="ice">Hielo</button>
+        <button class="btn-types btn-types-fighting" id="fighting">Lucha</button>
+        <button class="btn-types btn-types-poison" id="poison">Veneno</button>
+        <button class="btn-types btn-types-ground" id="ground">Tierra</button>
+        <button class="btn-types btn-types-flying" id="flying">Volador</button>
+        <button class="btn-types btn-types-psychic" id="psychic">Psíquico</button>
+        <button class="btn-types btn-types-bug" id="bug">Bicho</button>
+        <button class="btn-types btn-types-rock" id="rock">Roca</button>
+        <button class="btn-types btn-types-ghost" id="ghost">Fantasma</button>
+        <button class="btn-types btn-types-dragon" id="dragon">Dragón</button>
+        <button class="btn-types btn-types-dark" id="dark">Siniestro</button>
+        <button class="btn-types btn-types-steel" id="steel">Acero</button>
+        <button class="btn-types btn-types-fairy" id="fairy">Hada</button>
+    </nav>
+</div>
+
+<main class="container"> </main> <!-- Aquí se muestran los Pokémon -->
+
+</body>
+
+
+
+
+
+<script>
+// ----- VARIABLES PRINCIPALES -----
+const fragmento = document.createDocumentFragment(); // Contenedor temporal
+const main = document.querySelector("main"); // Selecciona el <main>
+const template = document.createElement("template"); // Crea una plantilla vacía
+main.innerHTML = ""; // Limpia el contenido
+
+
+
+
+
+
+// ----- FUNCIÓN PARA PEDIR POKÉMON -----
+const apiRequest = async () => {
+    for (let i = 1; i <= 100; i++) { // Pide 100 Pokémon
+        try {
+            const respuesta = await fetch(`https://pokeapi.co/api/v2/pokemon/${i}`); // Pide datos
+            const data = await respuesta.json(); // Convierte la respuesta a JSON
+            if(data) paintPokemon(data); // Si hay datos, dibuja el Pokémon
+        } catch (error) {
+            console.log("Error al pedir los datos: " + error);
+        }
+    }
+};
+
+
+
+
+
+
+// ----- FUNCIÓN PARA MOSTRAR UN POKÉMON -----
+const paintPokemon = (data) => {
+    try {
+        if (data) {
+            // Estructura visual de cada Pokémon
+            template.innerHTML =  `
+            <div class="card">
+                <img 
+                loading="lazy"
+                class="card_img" 
+                src=${data.sprites.other.dream_world.front_default} 
+                alt=${data.name}>
+                <h2 class="card_title">${data.name}</h2>
+                <div class="types">
+                    ${data.types.map(type => {
+                        const typePokemon = type.type.name; // Tipo del Pokémon
+                        return `<span class="pokemon-type-span pokemon-type-${typePokemon}">${typePokemon}</span>` // Etiqueta de tipo
+                    }).join("")}
+                </div>       
+             </div>
+          `;
+
+
+
+
+
+
+          // Clona la plantilla y la agrega al fragmento
+          const cloneTemplate = template.content.cloneNode(true);
+          fragmento.appendChild(cloneTemplate);
+          main.appendChild(fragmento); // Agrega al HTML
+        }
+    } catch (error) {
+        console.log("Error al mostrar los datos: " + error);
+    }
+};
+
+
+
+
+
+// ----- FUNCIÓN PARA FILTRAR POR TIPO -----
+const paintPokemonForType = async (btnId) => {
+    main.innerHTML = ""; // Limpia los Pokémon actuales
+    
+    
+
+
+    
+    //Si el tipo coincide con el botón que el usuario tocó, muestra solo esos Pokémon.
+    
+    try {
+        for (let i = 1; i <= 100; i++) {
+            const response = await fetch(`https://pokeapi.co/api/v2/pokemon/${i}`);
+            const data = await response.json();
+            if (data) {
+                const typesPokemon = data.types.map(type => type.type.name); // Lista de tipos
+                if (btnId === "all") {
+                    paintPokemon(data); // Muestra todos
+                } else if (typesPokemon.includes(btnId)) {
+                    paintPokemon(data); // Muestra solo los del tipo elegido
+                }
+            }
+        }
+    } catch (error) {
+        console.log(error);
+    }
+};
+
+
+
+// ----- CUANDO LA PÁGINA CARGA -----
+document.addEventListener("DOMContentLoaded", () => {
+    apiRequest(); // Empieza a cargar Pokémon
+});
+
+
+
+
+
+// ----- CUANDO SE HACE CLICK EN UN BOTÓN -----
+document.addEventListener("click", (event) => {
+   if (event.target.classList.contains("btn-types")) { // Si clickea un botón
+        paintPokemonForType(event.target.id); // Filtra por tipo
+    }
+});
+</script>
+</html>

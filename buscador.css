@@ -1,0 +1,119 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Segoe UI';
+    background-image: url('assets/fondo3.jpg');
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-attachment: fixed; /* Para que no se mueva la pantalla */
+}
+
+
+
+header {
+  display: flex;
+  align-items: center;
+  background-color: transparent;
+  padding: 10px 20px;
+  gap: 200px;       /* Espacio entre logo y menú */
+}
+
+.container-logo img {
+  height: 50px;
+}
+
+nav ul {
+  display: flex;
+  list-style: none; /* Quita los puntos de la lista */
+  gap: 80px;
+  margin: 0;
+  padding: 0;
+}
+
+nav a {
+  color: rgb(39, 6, 160);
+  text-decoration: none; /* Quita el subrayado */
+  font-weight: bold;
+}
+
+nav a:hover {
+  color: rgb(180, 8, 8);
+}
+
+.shadow{
+    box-shadow: 0 4px 8px rgb(34, 34, 34);
+}
+
+
+
+
+
+
+h1 {
+    text-align: center;
+    margin-top: 1em;
+}
+
+.search-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center; /* SE CENTRA TODO  */
+    gap: 0.5cm; /* separacion de arriba de cada elemento */
+}
+
+.search-container input{
+    border: 3px solid #cc0000;
+    padding: 15px;
+    height: 20px;
+    border-radius: 5px;
+    
+}
+
+.search-container button {
+    padding: 6px;
+    font-size: 17px;
+    background-color: #151db6;
+    color: #fff;
+    border: none;
+    border-radius: 6px;;
+    cursor: pointer;
+}
+
+
+
+
+
+.pokedex-container{
+    background-image: url('assets/fondo3.jpg');
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-attachment: fixed; /* Para que no se mueva la pantalla */
+}
+
+
+.pokedex-container h2 {
+    text-align: center;
+    margin-top: 0;
+}
+
+.pokedex-container img {
+    display: block;
+    margin: 0 auto;
+    max-width: 100%;
+     width: 150px;   /* ancho de la imagen */
+  height: 150px;  /* alto de la imagen */
+}
+
+.pokedex-container p {
+    text-align: center;
+    margin: 0;
+    font-size: 1.25em;
+    font-weight: bold;
+    margin-top: 10px;
+
+
+}

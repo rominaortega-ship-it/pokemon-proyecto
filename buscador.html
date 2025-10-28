@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pokebuscador</title>
+    <link rel="stylesheet" href="buscador.css">
+</head>
+
+
+<header class="shadow">
+         
+        <div class="container-logo">
+            <img src="assets/logo.png" alt="Logo">
+        </div>
+        <nav>
+            <ul> <!-- Organiza los enlaces -->
+                <li><a href="index.html">Inicio</a></li>
+                <li><a href="buscador.html">PokeBuscador</a></li>
+                <li><a href="tipos.html">Tipos</a></li>
+            </ul>
+        </nav>
+        
+    </header>
+
+
+
+    
+<body>
+    <h1>PokeBuscador</h1>
+    <div class="search-container">
+        <label for="search">Buscar Pokémon:</label>
+
+        <input type="text" id="search">
+        
+        <button>Buscar</button>
+    </div>
+    <div class="pokedex-container" id="pokedex">
+        
+    </div> 
+
+
+<script>
+    const URL="https://pokeapi.co/api/v2/pokemon/";
+    
+    const searchInput = document.getElementById('search'); // id que se declaro arriba
+    const pokedexContainer = document.getElementById('pokedex'); // se mostrará la información del Pokémon buscado
+
+    // Función para mostrar un mensaje de error (if)
+    function showError(message){
+         pokedexContainer.innerHTML = `<p class="error">${message}</p>`; 
+    }
+
+
+
+// Función para buscar un Pokémon
+    async function searchPokemon() { // para pedir js las peticiones y nos las de bien
+
+    const searchedPokemon = searchInput.value.toLowerCase(); // no importa como el usuario escriba
+
+
+    pokedexContainer.innerHTML = `<p class="loading">Cargando...</p>`;
+
+    try {
+        const response = await fetch(URL + searchedPokemon) // Pokemon buscado
+        
+
+        if (!response.ok) {
+            showError(`No se encontró ningún Pokémon llamado "${searchedPokemon}"`); // si hubo un error en la peticion, va a parecer esto
+        return;
+        }
+
+
+// se pasa a formato json y guardarla en data
+        const data = await response.json(); 
+
+
+
+// Mostrar los datos del Pokémon en el contenedor de resultados
+         pokedexContainer.innerHTML = 
+        `
+            <h2>${data.name.toUpperCase()}</h2>
+            <img src="${data.sprites.front_default}" alt="${data.name}">
+            <p>Número: ${data.id}</p>
+            <p>Altura: ${data.height / 10}m</p>
+            <p>Peso: ${data.weight / 10}kg</p> 
+        `; 
+
+    } catch (error) {
+        
+        showError('Por favor, escribe el nombre de un Pokémon antes de buscar.'); // si deja el buscador vacio (en blanco)
+        console.error(error);
+        
+    } 
+        
+ }
+ document.querySelector("button").addEventListener('click', searchPokemon) // al dar click se dispara el funcion
+</script>
+
+
+</html>
